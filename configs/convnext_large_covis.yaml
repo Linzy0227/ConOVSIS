@@ -1,0 +1,51 @@
+_BASE_: ./maskformer2_R50_bs16_50ep.yaml
+MODEL:
+  META_ARCHITECTURE: "COVIS"
+  SEM_SEG_HEAD:
+    NAME: "COVISHead"
+    NUM_CLASSES: 91
+  BACKBONE:
+    NAME: "CLIP"
+  WEIGHTS: ""
+  PIXEL_MEAN: [122.7709383, 116.7460125, 104.09373615]
+  PIXEL_STD: [68.5005327, 66.6321579, 70.32316305]
+  COVIS:
+    CLIP_MODEL_NAME: "convnext_large_d_320"
+    CLIP_PRETRAINED_WEIGHTS: "./pretrained/convnext_l.bin"
+    EMBED_DIM: 768
+    GEOMETRIC_ENSEMBLE_ALPHA: 0.4
+    GEOMETRIC_ENSEMBLE_BETA: 0.8
+  PIXELDECODER:
+    ENABLED: True
+    DEPTHANYTHING_MODEL: "vitl"
+    BACKBONE_SOURCE: "dinov3"
+    DINOV3_WEIGHTS: "pretrained/dinov3_vitl16_pretrain_lvd1689m-8aa4cbdd.pth"
+    INPUT_HW: 512
+    DEGRADATION_PROTOTYPES: "pretrained/degradation_text_prototypes_convnext_large_d_320.pt"
+    DETACH_STRUCTURE: True
+  MASK_FORMER:
+    TEST:
+      SEMANTIC_ON: False
+      INSTANCE_ON: True
+      PANOPTIC_ON: False
+      OBJECT_MASK_THRESHOLD: 0.0
+INPUT:
+  DATASET_MAPPER_NAME: "coco_instance_lsj"
+  # IMAGE_SIZE: 1024
+  # MIN_SIZE_TEST: 800
+  # MAX_SIZE_TEST: 1333
+  IMAGE_SIZE: 512
+  MIN_SIZE_TEST: 512
+  MAX_SIZE_TEST: 800
+DATASETS:
+  TRAIN: ("openvocab_covis_train",)
+  TEST: ("openvocab_covis_val",)
+SOLVER:
+  IMS_PER_BATCH: 8
+  BASE_LR: 0.00005
+  MAX_ITER: 50000
+  STEPS: (40000, 45000)
+TEST:
+  EVAL_PERIOD: 0
+  DETECTIONS_PER_IMAGE: 100
+OUTPUT_DIR: "output/convnext_l_covis"

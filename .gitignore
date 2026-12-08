@@ -1,0 +1,39 @@
+# Training outputs and pretrained weights
+/output/
+/pretrained/
+/temp/
+
+# Python and tool caches
+__pycache__/
+*.py[cod]
+.cache/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Generated build artifacts
+build/
+dist/
+*.egg-info/
+*.egg
+*.o
+*.a
+*.so
+*.pyd
+*.dll
+
+# Local environments and agent metadata
+.venv/
+venv/
+.tox/
+node_modules/
+/.aws/
+/.agents/
+/.codex
+
+# Editor temporary files
+*.swp
+*.swo
+*~
+.DS_Store

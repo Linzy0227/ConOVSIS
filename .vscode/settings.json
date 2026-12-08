@@ -1,0 +1,5 @@
+{
+    "cmake.sourceDirectory": "/home/lzy/data1/workdir/COVIS/COVIS-master/detectron2/tools/deploy",
+    "python-envs.defaultEnvManager": "ms-python.python:conda",
+    "python-envs.defaultPackageManager": "ms-python.python:conda"
+}
